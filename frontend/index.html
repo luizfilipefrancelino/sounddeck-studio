@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundDeck Studio — Soundboard Profissional</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <div>
+          <h1>SoundDeck</h1>
+          <span class="brand-sub">STUDIO PRO</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-label">PAINEL</div>
+        <button class="nav-item active" data-view="deck">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+          </span>
+          <span>Soundboard</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+          <span>Meus Sons</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span>Favoritos</span>
+        </button>
+        <button class="nav-item" data-view="categories">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+          <span>Categorias</span>
+        </button>
+
+        <div class="nav-section-label">DESCOBERTA</div>
+        <button class="nav-item" data-view="myinstants">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>Sons do MyInstants</span>
+        </button>
+
+        <div class="nav-section-label">TRANSMISSÃO</div>
+        <button class="nav-item" data-view="devices">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </span>
+          <span>Dispositivos & Mixer</span>
+        </button>
+        <button class="nav-item" data-view="obs">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          </span>
+          <span>Configuração para Live</span>
+        </button>
+        <button class="nav-item" data-view="decks">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </span>
+          <span>Stream Decks</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span>Configurações</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-status-card" id="sidebarLiveCard">
+          <div class="status-dot" id="liveDot"></div>
+          <div class="status-text">
+            <strong id="liveStatusTitle">Saída Live</strong>
+            <small id="liveStatusDevice">Não configurada</small>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="btnQuickImport">
+          + Importar Áudios
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-area">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="viewTitle">Soundboard</h2>
+          <div class="profile-pills" id="profilePills"></div>
+          <button class="btn-icon-sm" id="btnNewProfile" title="Novo Perfil">+</button>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg class="svg-icon muted-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="globalSearch" placeholder="Pesquisar sons ou botões..." />
+          </div>
+          <select id="gridLayoutSelect" class="select-dark" title="Layout da Grade">
+            <option value="4x4">Grade 4×4</option>
+            <option value="5x4">Grade 5×4</option>
+            <option value="5x5">Grade 5×5</option>
+            <option value="6x4">Grade 6×4</option>
+            <option value="6x6">Grade 6×6</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- VIEW 1: SOUNDBOARD DECK -->
+      <section class="view active" id="view-deck">
+        <div class="deck-toolbar">
+          <span class="hint-text">Arraste arquivos de áudio para cá ou clique em um slot vazio para atribuir um som. Arraste botões para reorganizar.</span>
+          <div class="deck-actions">
+            <button class="btn btn-ghost btn-sm" id="btnSyncHotkeys">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+              Sincronizar Atalhos
+            </button>
+          </div>
+        </div>
+        <div class="deck-grid-wrapper" id="dropZoneDeck">
+          <div class="deck-grid" id="deckGrid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: BIBLIOTECA / FAVORITOS / CATEGORIAS -->
+      <section class="view" id="view-library">
+        <div class="library-header">
+          <div class="category-chips" id="categoryChips"></div>
+          <div class="library-actions">
+            <button class="btn btn-ghost btn-sm" id="btnAddCategory">+ Nova Categoria</button>
+            <button class="btn btn-primary btn-sm" id="btnImportInLibrary">+ Importar Arquivos</button>
+          </div>
+        </div>
+        <div class="sound-list" id="soundList"></div>
+      </section>
+
+      <!-- VIEW 3: MYINSTANTS EXPLORER -->
+      <section class="view" id="view-myinstants">
+        <div class="myinstants-banner">
+          <div>
+            <h3>MyInstants Explorer</h3>
+            <p>Descubra memes, efeitos e vinhetas de <strong>myinstants.com/pt/index/br/</strong>. Os sons importados ficam salvos localmente para uso offline.</p>
+          </div>
+          <button class="btn btn-ghost" id="btnOpenMyInstantsSite">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Abrir no Navegador
+          </button>
+        </div>
+        <form class="myinstants-search-bar" id="myinstantsForm">
+          <input type="text" id="myinstantsQuery" placeholder="Pesquisar memes, personagens, efeitos (ex: vine boom, risada, erro)..." />
+          <button type="submit" class="btn btn-primary">Pesquisar</button>
+        </form>
+        <div id="myinstantsNotice" class="notice-banner hidden"></div>
+        <div class="myinstants-grid" id="myinstantsGrid"></div>
+      </section>
+
+      <!-- VIEW 4: DISPOSITIVOS & MIXER -->
+      <section class="view" id="view-devices">
+        <div class="cards-two-col">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3 class="title-with-icon"><svg class="svg-icon blue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> Saída 1 — Monitoramento (Fones)</h3>
+              <span class="badge badge-blue" id="monBadge">Ativo</span>
+            </div>
+            <p class="muted">Você ouve os efeitos e pré-visualizações aqui sem interferir no seu microfone.</p>
+            <label class="field-label">Dispositivo de Monitoramento</label>
+            <select id="selectMonitorDevice" class="select-dark full"></select>
+
+            <div class="meter-row">
+              <span>Nível Monitor</span>
+              <div class="vu-bar"><div class="vu-fill blue" id="vuMonitorCard"></div></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><span>Volume Monitoramento</span><span id="valMonitorVol">90%</span></div>
+              <input type="range" id="rangeMonitorVol" min="0" max="150" value="90" />
+            </div>
+
+            <div class="row-actions">
+              <button class="btn btn-ghost btn-sm" id="btnMuteMonitor">Mutar Monitor</button>
+              <button class="btn btn-ghost btn-sm" id="btnTestMonitor">Testar Fones</button>
+            </div>
+          </div>
+
+          <div class="panel-card highlight-purple">
+            <div class="panel-head">
+              <h3 class="title-with-icon"><svg class="svg-icon purple-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg> Saída 2 — Microfone Virtual (Live)</h3>
+              <span class="badge badge-purple" id="liveBadge">Virtual</span>
+            </div>
+            <p class="muted">Envia os efeitos para o cabo virtual (VB-Audio Cable / Voicemeeter) selecionado no OBS ou TikTok Live Studio.</p>
+            <label class="field-label">Dispositivo Virtual de Saída</label>
+            <select id="selectLiveDevice" class="select-dark full"></select>
+
+            <div class="meter-row">
+              <span>Nível Live</span>
+              <div class="vu-bar"><div class="vu-fill purple" id="vuLiveCard"></div></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><span>Volume Live</span><span id="valLiveVol">100%</span></div>
+              <input type="range" id="rangeLiveVol" min="0" max="150" value="100" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><span>Ganho de Transmissão</span><span id="valLiveGain">100%</span></div>
+              <input type="range" id="rangeLiveGain" min="25" max="250" value="100" />
+            </div>
+
+            <div class="row-actions">
+              <button class="btn btn-ghost btn-sm" id="btnMuteLive">Mutar Live</button>
+              <button class="btn btn-primary btn-sm" id="btnTestLive">Testar na Live</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-16">
+          <h3 class="title-with-icon"><svg class="svg-icon blue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Mixer Geral & Latência</h3>
+          <div class="mixer-extra-grid">
+            <div class="slider-group">
+              <div class="slider-head"><span>Volume Geral (Master)</span><span id="valMasterVol">100%</span></div>
+              <input type="range" id="rangeMasterVol" min="0" max="200" value="100" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>Balanceamento (L / R)</span><span id="valBalance">Centro</span></div>
+              <input type="range" id="rangeBalance" min="-100" max="100" value="0" />
+            </div>
+            <div>
+              <label class="field-label">Latência do Buffer de Áudio</label>
+              <select id="selectLatency" class="select-dark full">
+                <option value="256">256 frames (~5 ms — Ultra Baixa)</option>
+                <option value="512">512 frames (~10 ms — Recomendada)</option>
+                <option value="1024">1024 frames (~21 ms — Estável)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-actions mt-12">
+            <button class="btn btn-ghost btn-sm" id="btnRefreshDevices">Atualizar Dispositivos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: CONFIGURAÇÃO PARA LIVE (OBS) -->
+      <section class="view" id="view-obs">
+        <div class="obs-hero">
+          <div>
+            <h3>Configuração para Live — OBS Studio & TikTok Live Studio</h3>
+            <p>Seu microfone físico permanece intacto no seu canal de voz. Os efeitos são injetados em paralelo através do dispositivo virtual.</p>
+          </div>
+          <button class="btn btn-primary" id="btnObsTestAudio">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            TESTAR ÁUDIO
+          </button>
+        </div>
+
+        <div class="obs-meters-card">
+          <div class="meter-row">
+            <span>Saída 1 (Seus Fones)</span>
+            <div class="vu-bar lg"><div class="vu-fill blue" id="vuObsMonitor"></div></div>
+          </div>
+          <div class="meter-row">
+            <span>Saída 2 (OBS / Microfone Virtual)</span>
+            <div class="vu-bar lg"><div class="vu-fill purple" id="vuObsLive"></div></div>
+          </div>
+          <div class="obs-routing-summary" id="obsRoutingSummary"></div>
+        </div>
+
+        <div class="obs-steps-grid" id="obsStepsGrid"></div>
+      </section>
+
+      <!-- VIEW 5B: STREAM DECKS & CONTROLADORES -->
+      <section class="view" id="view-decks">
+        <div class="obs-hero">
+          <div>
+            <h3>Compatibilidade Universal com Stream Decks</h3>
+            <p>Conecte qualquer Elgato Stream Deck (Mini, MK.2, XL, +, Neo, Pedal), Loupedeck, Razer Stream Controller, Fifine, Ulanzi, Ajazz, Touch Portal, Companion ou celular via Web Deck.</p>
+          </div>
+          <button class="btn btn-primary" id="btnOpenWebDeck">Abrir Web Deck</button>
+        </div>
+
+        <div class="cards-two-col">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Controladores USB Detectados</h3>
+              <button class="btn btn-ghost btn-sm" id="btnRefreshDecks">Verificar USB</button>
+            </div>
+            <div id="detectedDecksList" class="history-list"></div>
+            <p class="muted">Dica universal: no software do seu Stream Deck, use a ação <strong>Atalho (F13–F24)</strong> para zero conflito com jogos, ou use as URLs da API HTTP ao lado.</p>
+          </div>
+
+          <div class="panel-card highlight-purple">
+            <div class="panel-head">
+              <h3>API HTTP Local &amp; Web Deck Sem Fio</h3>
+              <span class="badge badge-purple" id="deckServerBadge">Ativo</span>
+            </div>
+            <p class="muted">Qualquer Stream Deck, Companion, Touch Portal ou navegador pode acionar seus botões em tempo real:</p>
+            <div class="form-row">
+              <label>Web Deck (Celular / Tablet na mesma rede Wi-Fi)</label>
+              <input type="text" id="deckLanUrl" class="input-dark" readonly />
+            </div>
+            <div class="form-row">
+              <label>Endpoint Parar Todos (GET ou POST)</label>
+              <input type="text" id="deckStopUrl" class="input-dark" readonly />
+            </div>
+            <div class="form-row">
+              <label>URLs dos Slots do Perfil Ativo (clique para copiar)</label>
+              <div id="deckSlotUrls" class="history-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: CONFIGURAÇÕES & HISTÓRICO -->
+      <section class="view" id="view-settings">
+        <div class="cards-two-col">
+          <div class="panel-card">
+            <h3>Preferências do Aplicativo</h3>
+            <label class="toggle-row">
+              <input type="checkbox" id="chkMinimizeTray" />
+              <span>Minimizar para a bandeja do sistema ao fechar a janela</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chkAutoStart" />
+              <span>Iniciar automaticamente com o Windows</span>
+            </label>
+
+            <h4 class="mt-20">Backup e Restauração</h4>
+            <p class="muted">Exporte ou restaure todos os seus perfis, botões e atalhos em um arquivo JSON.</p>
+            <div class="row-actions">
+              <button class="btn btn-ghost" id="btnExportBackup">Exportar Perfis</button>
+              <button class="btn btn-ghost" id="btnImportBackup">Importar Perfis</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Histórico dos Últimos Sons</h3>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PAINEL INFERIOR FIXO -->
+  <footer class="bottom-bar">
+    <div class="bottom-left">
+      <div class="now-playing">
+        <div class="pulse-ring" id="globalPulse"></div>
+        <div>
+          <strong id="nowPlayingLabel">Pronto para a Live</strong>
+          <small id="activeVoicesCount">0 sons ativos</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-center">
+      <div class="bottom-vu">
+        <span class="vu-tag">MON</span>
+        <div class="vu-bar sm"><div class="vu-fill blue" id="vuBottomMon"></div></div>
+      </div>
+      <div class="bottom-vu">
+        <span class="vu-tag">LIVE</span>
+        <div class="vu-bar sm"><div class="vu-fill purple" id="vuBottomLive"></div></div>
+      </div>
+      <div class="bottom-vol">
+        <svg class="svg-icon muted-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <input type="range" id="rangeBottomMaster" min="0" max="200" value="100" title="Volume Geral" />
+        <span id="valBottomMaster">100%</span>
+      </div>
+    </div>
+
+    <div class="bottom-right">
+      <span class="device-pill" id="bottomDevicePill">Live: --</span>
+      <button class="btn btn-danger" id="btnStopAll">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        PARAR TODOS
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL: EDITOR DE BOTÃO -->
+  <div class="modal-backdrop hidden" id="buttonModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Configurar Botão do SoundDeck</h3>
+        <button class="btn-close" data-close-modal="buttonModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Som vinculado</label>
+          <select id="btnEditSound" class="select-dark full"></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Nome no Botão</label>
+            <input type="text" id="btnEditLabel" class="input-dark" maxlength="24" />
+          </div>
+          <div class="form-row">
+            <label>Ícone (Emoji)</label>
+            <input type="text" id="btnEditIcon" class="input-dark" maxlength="4" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Cor Neon</label>
+            <input type="color" id="btnEditColor" class="input-color" value="#00d2ff" />
+          </div>
+          <div class="form-row">
+            <label>Atalho Global (ex: F1, Ctrl+Shift+1)</label>
+            <input type="text" id="btnEditHotkey" class="input-dark" placeholder="Opcional (ex: F1)" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Comportamento</label>
+            <select id="btnEditTrigger" class="select-dark full">
+              <option value="Toggle">Alternar (Tocar / Parar)</option>
+              <option value="PlayOnce">Tocar uma vez</option>
+              <option value="Hold">Segurar para tocar</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Volume do Botão (<span id="valBtnVol">100%</span>)</label>
+            <input type="range" id="btnEditVolume" min="0" max="200" value="100" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>URL de Imagem de Fundo (opcional)</label>
+          <input type="text" id="btnEditImage" class="input-dark" placeholder="https://... ou vazio" />
+        </div>
+        <div class="toggles-inline">
+          <label class="toggle-row"><input type="checkbox" id="btnEditLoop" /><span>Repetir em Loop</span></label>
+          <label class="toggle-row"><input type="checkbox" id="btnEditOverlap" checked /><span>Permitir sobreposição</span></label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-danger-outline" id="btnRemoveFromSlot">Remover do Slot</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" data-close-modal="buttonModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveButton">Salvar Botão</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITOR DE SOM & CORTE (TRIM) -->
+  <div class="modal-backdrop hidden" id="soundModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Editar Áudio & Corte (Trim)</h3>
+        <button class="btn-close" data-close-modal="soundModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="waveform-preview" id="soundWaveformPreview"></div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Nome</label>
+            <input type="text" id="sndEditName" class="input-dark" />
+          </div>
+          <div class="form-row">
+            <label>Categoria</label>
+            <select id="sndEditCategory" class="select-dark full"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Descrição</label>
+          <input type="text" id="sndEditDesc" class="input-dark" />
+        </div>
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label>Ícone</label>
+            <input type="text" id="sndEditIcon" class="input-dark" maxlength="4" />
+          </div>
+          <div class="form-row">
+            <label>Cor</label>
+            <input type="color" id="sndEditColor" class="input-color" />
+          </div>
+          <div class="form-row">
+            <label>Volume (<span id="valSndVol">100%</span>)</label>
+            <input type="range" id="sndEditVolume" min="0" max="200" value="100" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Início do Corte (ms)</label>
+            <input type="number" id="sndEditTrimStart" class="input-dark" min="0" step="50" />
+          </div>
+          <div class="form-row">
+            <label>Fim do Corte (ms)</label>
+            <input type="number" id="sndEditTrimEnd" class="input-dark" min="50" step="50" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btnPreviewEditedSound">▶ Pré-visualizar (Fones)</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" data-close-modal="soundModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveSound">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO PERFIL -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal-card sm">
+      <div class="modal-head">
+        <h3>Criar Novo Perfil</h3>
+        <button class="btn-close" data-close-modal="profileModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Nome do Perfil</label>
+          <input type="text" id="profNewName" class="input-dark" placeholder="Ex: Live de Sexta" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Ícone</label>
+            <input type="text" id="profNewIcon" class="input-dark" value="⚡" maxlength="4" />
+          </div>
+          <div class="form-row">
+            <label>Cor Destaque</label>
+            <input type="color" id="profNewColor" class="input-color" value="#00d2ff" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Grade Inicial</label>
+          <select id="profNewGrid" class="select-dark full">
+            <option value="4x4">4×4 (16 botões)</option>
+            <option value="5x5">5×5 (25 botões)</option>
+            <option value="6x6">6×6 (36 botões)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close-modal="profileModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnCreateProfile">Criar Perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

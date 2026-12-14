@@ -1,0 +1,12 @@
+# Rust / Tauri build artifacts
+/src-tauri/target/
+/src-tauri/gen/
+
+# Installer binaries (distribute via GitHub Releases)
+/installer/sounddeck-studio.exe
+/SoundDeck-Studio-Setup.exe
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
